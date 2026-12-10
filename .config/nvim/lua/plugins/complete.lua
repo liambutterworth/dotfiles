@@ -2,6 +2,7 @@ return {
     'hrsh7th/nvim-cmp',
 
     dependencies = {
+        'windwp/nvim-autopairs',
         'hrsh7th/cmp-buffer',
         'hrsh7th/cmp-calc',
         'hrsh7th/cmp-cmdline',
@@ -24,11 +25,11 @@ return {
             }),
 
             mapping = {
-                ['<cr>'] = cmp.mapping(cmp.mapping.confirm()),
-                ['<tab>'] = cmp.mapping(cmp.mapping.select_next_item()),
-                ['<s-tab>'] = cmp.mapping(cmp.mapping.select_prev_item()),
-                ['<c-d>'] = cmp.mapping(cmp.mapping.scroll_docs(4)),
-                ['<c-u>'] = cmp.mapping(cmp.mapping.scroll_docs(-4)),
+                ['<cr>'] = cmp.mapping.confirm({ select = true }),
+                ['<tab>'] = cmp.mapping.select_next_item(),
+                ['<s-tab>'] = cmp.mapping.select_prev_item(),
+                ['<c-d>'] = cmp.mapping.scroll_docs(4),
+                ['<c-u>'] = cmp.mapping.scroll_docs(-4),
                 ['<c-h>'] = cmp.mapping.abort(),
             },
 

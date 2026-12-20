@@ -2,9 +2,9 @@
     save_location: Clipboard,
     choice: Rectangle,
     last_rectangle: Some((
-        left: 1751,
-        top: 0,
-        right: 5147,
-        bottom: 1440,
+        left: 249,
+        top: 604,
+        right: 770,
+        bottom: 967,
     )),
 )

@@ -1,11 +1,15 @@
 (
     state: Enabled,
+    acceleration: Some((
+        profile: None,
+        speed: -0.21602460755197284,
+    )),
     click_method: Some(Clickfinger),
     scroll_config: Some((
         method: Some(TwoFinger),
         natural_scroll: Some(true),
         scroll_button: None,
-        scroll_factor: None,
+        scroll_factor: Some(0.16493848884661177),
     )),
     tap_config: Some((
         enabled: true,

@@ -63,7 +63,18 @@ hl.config({
     animations = {
         enabled = true,
     },
+
+    render = {
+        cm_auto_hdr = 0,
+    },
 })
+
+hl.curve('easeOutQuint', { type = 'bezier', points = { {0.23, 1},    {0.32, 1}    } })
+hl.curve('easeInOutCubic', { type = 'bezier', points = { {0.65, 0.05}, {0.36, 1}    } })
+hl.curve('linear', { type = 'bezier', points = { {0, 0},       {1, 1}       } })
+hl.curve('almostLinear', { type = 'bezier', points = { {0.5, 0.5},   {0.75, 1}    } })
+hl.curve('quick', { type = 'bezier', points = { {0.15, 0},    {0.1, 1}     } })
+hl.curve('easy', { type = 'spring', mass = 1, stiffness = 238.1191, damping = 24.21279333 })
 
 hl.animation({ leaf = 'global',        enabled = true,  speed = 10,   bezier = 'default' })
 hl.animation({ leaf = 'border',        enabled = true,  speed = 5.39, bezier = 'easeOutQuint' })
@@ -79,16 +90,9 @@ hl.animation({ leaf = 'layersOut',     enabled = true,  speed = 1.5,  bezier = '
 hl.animation({ leaf = 'fadeLayersIn',  enabled = true,  speed = 1.79, bezier = 'almostLinear' })
 hl.animation({ leaf = 'fadeLayersOut', enabled = true,  speed = 1.39, bezier = 'almostLinear' })
 hl.animation({ leaf = 'workspaces',    enabled = true,  speed = 1.94, bezier = 'almostLinear', style = 'fade' })
-hl.animation({ leaf = 'workspacesIn',  enabled = true,  speed = 1.21, bezier = 'almostLinear', style = 'fade' })
-hl.animation({ leaf = 'workspacesOut', enabled = true,  speed = 1.94, bezier = 'almostLinear', style = 'fade' })
+hl.animation({ leaf = 'workspacesIn',  enabled = true,  speed = 1.21, bezier = 'almostLinear', style = 'slide' })
+hl.animation({ leaf = 'workspacesOut', enabled = true,  speed = 1.94, bezier = 'almostLinear', style = 'slide' })
 hl.animation({ leaf = 'zoomFactor',    enabled = true,  speed = 7,    bezier = 'quick' })
-
-hl.curve('easeOutQuint', { type = 'bezier', points = { {0.23, 1},    {0.32, 1}    } })
-hl.curve('easeInOutCubic', { type = 'bezier', points = { {0.65, 0.05}, {0.36, 1}    } })
-hl.curve('linear', { type = 'bezier', points = { {0, 0},       {1, 1}       } })
-hl.curve('almostLinear', { type = 'bezier', points = { {0.5, 0.5},   {0.75, 1}    } })
-hl.curve('quick', { type = 'bezier', points = { {0.15, 0},    {0.1, 1}     } })
-hl.curve('easy', { type = 'spring', mass = 1, stiffness = 238.1191, damping = 24.21279333 })
 
 hl.config({
     dwindle = {
@@ -143,36 +147,39 @@ hl.gesture({
 ---------------------
 
 hl.bind('super + comma', hl.dsp.focus({ monitor = 'left' }))
-hl.bind('super + semicolon', hl.dsp.focus({ monitor = 'right' }))
 hl.bind('super + shift + comma', hl.dsp.window.move({ monitor = 'left' }))
+hl.bind('super + semicolon', hl.dsp.focus({ monitor = 'right' }))
 hl.bind('super + shift + semicolon', hl.dsp.window.move({ monitor = 'right' }))
 hl.bind('super + q', hl.dsp.window.close())
 hl.bind('super + r', hl.dsp.exec_cmd('ghostty --class=terminal.launcher -e fish -c launcher'))
 hl.bind('super + shift + r', hl.dsp.exec_cmd('pkill hyprpaper; hyprpaper &'))
 hl.bind('super + t', hl.dsp.exec_cmd('ghostty'))
 hl.bind('super + b', hl.dsp.exec_cmd('vivaldi'))
-hl.bind('super + v', hl.dsp.window.float({ action = 'toggle' }))
+hl.bind('super + s', hl.dsp.exec_cmd('hyprshot -m region'))
+hl.bind('super + shift + s', hl.dsp.exec_cmd('hyprshot -m output'))
+hl.bind('super + f', hl.dsp.window.fullscreen({ mode = 'fullscreen', action = 'toggle' }))
+hl.bind('super + y', hl.dsp.layout('movetoroot'))
+hl.bind('super + shift + y', hl.dsp.layout('splitratio 0.5 exact'))
+hl.bind('super + u', hl.dsp.layout('splitratio -0.05'))
+hl.bind('super + shift + u', hl.dsp.layout('splitratio 0.75 exact'))
+hl.bind('super + i', hl.dsp.layout('splitratio +0.05'))
+hl.bind('super + shift + i', hl.dsp.layout('splitratio 1.0 exact'))
+hl.bind('super + o', hl.dsp.layout('rotatesplit 90'))
+hl.bind('super + shift + o', hl.dsp.layout('rotatesplit -90'))
 hl.bind('super + n', hl.dsp.focus({ workspace = 'm+1' }))
-hl.bind('super + p', hl.dsp.focus({ workspace = 'm-1' }))
 hl.bind('super + shift + n', hl.dsp.window.move({ workspace = 'r+1' }))
+hl.bind('super + p', hl.dsp.focus({ workspace = 'm-1' }))
 hl.bind('super + shift + p', hl.dsp.window.move({ workspace = 'r-1' }))
-hl.bind('super + o', hl.dsp.layout('togglesplit'))
 hl.bind('super + h', hl.dsp.focus({ direction = 'left' }))
-hl.bind('super + j', hl.dsp.focus({ direction = 'down' }))
-hl.bind('super + k', hl.dsp.focus({ direction = 'up' }))
-hl.bind('super + l', hl.dsp.focus({ direction = 'right' }))
 hl.bind('super + shift + h', hl.dsp.window.swap({ direction = 'left' }))
+hl.bind('super + j', hl.dsp.focus({ direction = 'down' }))
 hl.bind('super + shift + j', hl.dsp.window.swap({ direction = 'down' }))
+hl.bind('super + k', hl.dsp.focus({ direction = 'up' }))
 hl.bind('super + shift + k', hl.dsp.window.swap({ direction = 'up' }))
+hl.bind('super + l', hl.dsp.focus({ direction = 'right' }))
 hl.bind('super + shift + l', hl.dsp.window.swap({ direction = 'right' }))
 hl.bind('super + m', hl.dsp.workspace.toggle_special('magic'))
 hl.bind('super + shift + m', hl.dsp.window.move({ workspace = 'special:magic' }))
-
-for i = 1, 10 do
-    local key = i % 10
-    hl.bind('super + ' .. key, hl.dsp.focus({ workspace = i}))
-    hl.bind('super + shift + ' .. key, hl.dsp.window.move({ workspace = i }))
-end
 
 hl.bind('xf86audioraisevolume', hl.dsp.exec_cmd('wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+'), { locked = true, repeating = true })
 hl.bind('xf86audiolowervolume', hl.dsp.exec_cmd('wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-'), { locked = true, repeating = true })

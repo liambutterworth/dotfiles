@@ -5,7 +5,7 @@ confirm-close-surface = false
 cursor-color = #c5c9c5
 cursor-text = #c7c9c5
 font-family = SauceCodePro Nerd Font Mono
-font-size = 16
+font-size = 14
 foreground = #c5c9c5
 keybind = clear
 keybind = unconsumed:home=scroll_to_top

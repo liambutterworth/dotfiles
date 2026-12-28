@@ -128,7 +128,7 @@ hl.config({
 hl.config({
     input = {
         kb_layout = 'us',
-        follow_mouse = 0,
+        follow_mouse = 2,
 
         touchpad = {
             natural_scroll = true,
@@ -162,12 +162,14 @@ hl.bind('super + s', hl.dsp.exec_cmd('hyprshot -m region'))
 hl.bind('super + shift + s', hl.dsp.exec_cmd('hyprshot -m output'))
 hl.bind('super + f', hl.dsp.window.fullscreen({ mode = 'fullscreen', action = 'toggle' }))
 hl.bind('super + shift + y', hl.dsp.layout('splitratio 0.5 exact'))
-hl.bind('super + u', hl.dsp.layout('splitratio -0.05'))
-hl.bind('super + shift + u', hl.dsp.layout('splitratio 0.75 exact'))
-hl.bind('super + i', hl.dsp.layout('splitratio +0.05'))
-hl.bind('super + shift + i', hl.dsp.layout('splitratio 1.0 exact'))
-hl.bind('super + o', hl.dsp.layout('rotatesplit 90'))
-hl.bind('super + shift + o', hl.dsp.layout('rotatesplit -90'))
+hl.bind('super + y', hl.dsp.layout('rotatesplit 90'))
+hl.bind('super + shift + y', hl.dsp.layout('rotatesplit -90'))
+hl.bind('super + u', hl.dsp.layout('swapsplit'))
+hl.bind('super + shift + u', hl.dsp.layout('splitratio 1 exact'))
+hl.bind('super + i', hl.dsp.layout('splitratio -0.05'))
+hl.bind('super + shift + i', hl.dsp.layout('splitratio 0.66 exact'))
+hl.bind('super + o', hl.dsp.layout('splitratio +0.05'))
+hl.bind('super + shift + o', hl.dsp.layout('splitratio 1.33 exact'))
 hl.bind('super + m', hl.dsp.layout('movetoroot'))
 hl.bind('super + n', hl.dsp.focus({ workspace = 'm+1' }))
 hl.bind('super + shift + n', hl.dsp.window.move({ workspace = 'r+1' }))

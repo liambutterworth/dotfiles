@@ -13,8 +13,6 @@ keybind = unconsumed:end=scroll_to_bottom
 keybind = unconsumed:page_up=scroll_page_up
 keybind = unconsumed:page_down=scroll_page_down
 keybind = alt+/=start_search
-keybind = alt+.=navigate_search:next
-keybind = alt+,=navigate_search:previous
 keybind = alt+c=copy_to_clipboard
 keybind = alt+v=paste_from_clipboard
 keybind = alt+q=close_surface

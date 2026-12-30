@@ -1,8 +1,8 @@
 # Install Dotfiles
 
-Install dependencies
+Install packages
 
-`ghostty fish git neovim nodejs npm fd ripgrep skim docker docker-compose`
+`ghostty git fish neovim fd ripgrep skim btop peaclock btop spotatui`
 
 Clone bare repo config
 

@@ -117,7 +117,7 @@ behavior:
   dj_batch_size: 6
   dj_history_period: 30d
   dj_avoid_library: false
-  dj_configured: null
+  dj_configured: true
   keepawake_enabled: true
   enable_media_keys: true
   enable_streaming: true

@@ -1,5 +1,5 @@
 keybindings:
-  back: q
+  back: b
   move_up: k
   move_down: j
   move_left: h
@@ -18,8 +18,8 @@ keybindings:
   jump_to_context: o
   manage_devices: d
   reconnect_native_streaming: f8
-  decrease_volume: '-'
-  increase_volume: +
+  decrease_volume: pagedown
+  increase_volume: pageup
   toggle_playback: space
   seek_backwards: <
   seek_forwards: '>'
@@ -37,12 +37,12 @@ keybindings:
   lyrics_view: v
   miniplayer_view: m
   cover_art_view: G
-  add_item_to_queue: z
+  add_item_to_queue: q
   show_queue: Q
   remove_from_queue: x
   open_settings: ','
   save_settings: ctrl-s
-  listening_party: ctrl-p
+  listening_party: y
   like_track: f
   pin_playlist: t
   generate_recap: g
@@ -78,7 +78,7 @@ behavior:
   enable_announcements: true
   enable_lyrics: true
   announcement_feed_url: null
-  enable_monthly_recap_prompt: true
+  enable_monthly_recap_prompt: false
   now_playing_panel_on_startup: false
   pin_community_playlist: false
   liked_icon: ♥

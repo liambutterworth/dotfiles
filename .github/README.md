@@ -2,7 +2,7 @@
 
 Install dependencies
 
-`fish neovim skim ripgrep fd`
+`git fish neovim skim ripgrep fd`
 
 Clone bare repo config
 

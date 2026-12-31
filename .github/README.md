@@ -1,8 +1,8 @@
 # Install Dotfiles
 
-Install packages
+Install dependencies
 
-`ghostty git fish neovim fd ripgrep skim btop peaclock btop spotatui`
+`fish neovim skim ripgrep fd`
 
 Clone bare repo config
 

@@ -5,6 +5,10 @@ longdateformat = %Y-%m-%d
 datetimeformat = %Y-%m-%d %H:%M
 longdatetimeformat = %Y-%m-%d %H:%M
 
+[default]
+highlight_event_days = True
+
+[calendars]
 [[fastmail]]
-path = ~/.local/share/vdirsyncer/calendars/*
+path = ~/.local/share/calendars/*
 type = discover

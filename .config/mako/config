@@ -10,9 +10,9 @@ icons=1
 max-icon-size=48
 
 # Colors (Hex RGBA)
-background-color=#1e1e2eff
-text-color=#cdd6f4ff
-border-color=#89b4faff
+background-color=#0d0d0cd9
+text-color=#c5c9c5d9
+border-color=#00000000
 
 # Behavior
 default-timeout=5000

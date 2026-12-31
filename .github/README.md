@@ -12,13 +12,21 @@ Checkout config files
 
 `git --git-dir=$HOME/.dotfiles --work-tree=$HOME checkout`
 
-Stop git from showing untracked files (optional)
+Stop git from showing untracked files
 
 `git --git-dir=$HOME/.dotfiles config status.showUntrackedFiles no`
 
-Change shell to fish (optional)
+Change shell to fish
 
 `chsh -s (which fish)`
+
+# Setup Linux
+
+Install window manager
+
+`sudo pacman -S hyprland hyprpaper hypridle hyprlock hyprshot hyprpicker`
+
+Install 
 
 # Setup SSH
 

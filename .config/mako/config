@@ -1,26 +1,21 @@
-# Appearance
-font=monospace 10
-width=300
+anchor=top-right
+background-color=#0d0d0cd9
+border-color=#00000000
+border-radius=4
+border-size=0
+default-timeout=5000
+font=SauceCodePro Nerd Font 14
 height=100
-margin=10
-padding=10
-border-size=2
-border-radius=6
 icons=1
+icon-path=/usr/share/icons/Papirus-Dark
+ignore-timeout=0
+margin=16
 max-icon-size=48
 on-notify=exec mpv /usr/share/sounds/freedesktop/stereo/message.oga
-
-# Colors (Hex RGBA)
-background-color=#0d0d0cd9
+padding=16
 text-color=#c5c9c5d9
-border-color=#00000000
+width=348
 
-# Behavior
-default-timeout=5000
-ignore-timeout=0
-anchor=top-right
-
-# Urgency Overrides
 [urgency=high]
 border-color=#f38ba8ff
 default-timeout=0
